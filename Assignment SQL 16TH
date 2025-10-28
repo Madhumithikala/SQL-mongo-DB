@@ -1,0 +1,149 @@
+1. Write a query to fetch employee whose last name is same.
+
+	SELECT *
+    -> FROM employees
+    -> WHERE lname IN (
+    ->     SELECT lname
+    ->     FROM employees
+    ->     GROUP BY lname
+    ->     HAVING COUNT(*) > 1
+    -> );
+	
++-----+----------+--------+-----------+-------+------+
+| eid | fname    | lname  | city      | esal  | age  |
++-----+----------+--------+-----------+-------+------+
+| 101 | Rahul    | Gandhi | Wayanad   | 45000 |   52 |
+| 102 | Sonia    | Gandhi | New Delhi | 55000 |   75 |
+| 103 | Priyanka | Gandhi | Nodia     | 65000 |   45 |
+| 108 | Alia     | Bhut   | Mumbai    | 45000 |   31 |
+| 109 | Mahesh   | Bhut   | Mumbai    | 15000 |   68 |
+| 110 | Sonam    | Kapoor | Mumbai    | 30000 |   27 |
+| 111 | Anil     | Kapoor | Mumbai    | 38000 |   40 |
+| 112 | Raj      | Kapoor | Mumbai    | 18000 |   78 |
+| 113 | Vishnu   | Manchu | Hyderabad | 10000 |   40 |
+| 114 | Manoj    | Manchu | Hyderabad | 12000 |   35 |
++-----+----------+--------+-----------+-------+------+
+
+2. Write a query to fetch whose age is grater then 70.
+
+SELECT *
+FROM employees
+WHERE age > 70;
+
++-----+-------+--------+-----------+-------+------+
+| eid | fname | lname  | city      | esal  | age  |
++-----+-------+--------+-----------+-------+------+
+| 102 | Sonia | Gandhi | New Delhi | 55000 |   75 |
+| 112 | Raj   | Kapoor | Mumbai    | 18000 |   78 |
++-----+-------+--------+-----------+-------+------+
+
+3. Write a query to fetch employee with same city.
+
+ SELECT *
+    -> FROM employees
+    -> WHERE city IN (
+    ->     SELECT city
+    ->     FROM employees
+    ->     GROUP BY city
+    ->     HAVING COUNT(*) > 1
+    -> );
+	
++-----+--------+-----------+-----------+-------+------+
+| eid | fname  | lname     | city      | esal  | age  |
++-----+--------+-----------+-----------+-------+------+
+| 102 | Sonia  | Gandhi    | New Delhi | 55000 |   75 |
+| 104 | Modi   | Narendra  | New Delhi | 75000 |   69 |
+| 105 | Rajni  | Kanth     | Chennai   | 85000 |   65 |
+| 106 | Vijay  | Setupathi | Chennai   | 95000 |   47 |
+| 107 | Nayana | Tara      | Chennai   | 25000 |   40 |
+| 108 | Alia   | Bhut      | Mumbai    | 45000 |   31 |
+| 109 | Mahesh | Bhut      | Mumbai    | 15000 |   68 |
+| 110 | Sonam  | Kapoor    | Mumbai    | 30000 |   27 |
+| 111 | Anil   | Kapoor    | Mumbai    | 38000 |   40 |
+| 112 | Raj    | Kapoor    | Mumbai    | 18000 |   78 |
+| 113 | Vishnu | Manchu    | Hyderabad | 10000 |   40 |
+| 114 | Manoj  | Manchu    | Hyderabad | 12000 |   35 |
++-----+--------+-----------+-----------+-------+------+
+
+4. Write a query to fetch whose name ends with 'h'.
+
+ SELECT *
+    -> FROM employees
+    -> WHERE fname LIKE '%h';
++-----+--------+-------+--------+-------+------+
+| eid | fname  | lname | city   | esal  | age  |
++-----+--------+-------+--------+-------+------+
+| 109 | Mahesh | Bhut  | Mumbai | 15000 |   68 |
++-----+--------+-------+--------+-------+------+
+
+5. Write a query to count employee whose last name ends with 'i'.
+
+SELECT COUNT(*) AS total_employees
+FROM employees
+WHERE lname LIKE '%i';
++-----------------+
+| total_employees |
++-----------------+
+|               4 |
++-----------------+
+6. Write a query to find employee with highest salary.
+
+SELECT * FROM employees
+ WHERE esal = (SELECT MAX(esal) FROM employees);
++-----+-------+-----------+---------+-------+------+
+| eid | fname | lname     | city    | esal  | age  |
++-----+-------+-----------+---------+-------+------+
+| 106 | Vijay | Setupathi | Chennai | 95000 |   47 |
++-----+-------+-----------+---------+-------+------+
+
+7. Write a query to find employee with lowest salary. 
+ 
+ select * from employees 
+ WHERE esal= (SELECT MIN(esal) FROM Employees);
++-----+--------+--------+-----------+-------+------+
+| eid | fname  | lname  | city      | esal  | age  |
++-----+--------+--------+-----------+-------+------+
+| 113 | Vishnu | Manchu | Hyderabad | 10000 |   40 |
++-----+--------+--------+-----------+-------+------+
+
+8.Write a query to change last name of employee whose id is 102.
+ UPDATE employees
+    -> SET fname = 'John'
+    -> WHERE eid = 102;
+
+select * from employees;
++-----+----------+-----------+-----------+-------+------+
+| eid | fname    | lname     | city      | esal  | age  |
++-----+----------+-----------+-----------+-------+------+
+| 101 | Rahul    | Gandhi    | Wayanad   | 45000 |   52 |
+| 102 | John     | madhu     | New Delhi | 55000 |   75 |
+| 103 | Priyanka | Gandhi    | Nodia     | 65000 |   45 |
+| 104 | Modi     | Narendra  | New Delhi | 75000 |   69 |
+| 105 | Rajni    | Kanth     | Chennai   | 85000 |   65 |
+| 106 | Vijay    | Setupathi | Chennai   | 95000 |   47 |
+| 107 | Nayana   | Tara      | Chennai   | 25000 |   40 |
+| 108 | Alia     | Bhut      | Mumbai    | 45000 |   31 |
+| 109 | Mahesh   | Bhut      | Mumbai    | 15000 |   68 |
+| 110 | Sonam    | Kapoor    | Mumbai    | 30000 |   27 |
+| 111 | Anil     | Kapoor    | Mumbai    | 38000 |   40 |
+| 112 | Raj      | Kapoor    | Mumbai    | 18000 |   78 |
+| 113 | Vishnu   | Manchu    | Hyderabad | 10000 |   40 |
+| 114 | Manoj    | Manchu    | Hyderabad | 12000 |   35 |
++-----+----------+-----------+-----------+-------+------+
+
+
+10. Write a query to find employee with highest salary in 'New Delhi'.
+
+SELECT fname, esal
+    -> FROM employees
+    -> WHERE city = 'New Delhi'
+    ->   AND esal = (
+    ->       SELECT MAX(esal)
+    ->       FROM employees
+    ->       WHERE city = 'New Delhi'
+    ->   );
++-------+-------+
+| fname | esal  |
++-------+-------+
+| Modi  | 75000 |
++-------+-------+

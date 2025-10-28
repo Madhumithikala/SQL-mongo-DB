@@ -1,0 +1,43 @@
+CREATE TABLE employee(
+eid int,
+ename varchar(32),
+esal int
+);
+
+insert into employee(eid,ename,esal)
+values(101,'rahul',25000),
+(102,'madhu',35000),
+(103,'sai',45000),
+(104,'chandu',55000);
+
+
+  1) ALTER table employee
+ add column loc varchar(32);
+ 
+ 2) ALTER TABLE employee
+ modify esal float;
+ 
+ 3) ALTER TABLE employee
+ drop column loc;
+ 
+ 6) ALTER TABLE employee
+DROP PRIMARY KEY;
+
+
+ 4)  ALTER TABLE employee
+add PRIMARY KEY(eid);
+ 
+ 5)  ALTER TABLE employee 
+ modify ename varchar(32) UNIQUE;
+ 
+ -------------------------------------------------------------------
+ DELETE VS TRUNCATE:
+ 
+ start transaction;
+ SAVEPOINT sp1;
+ DELETE from employee;
+ SELECT * from employee;
+ ROLLBACK TO sp1;
+ SELECT * from employee;
+ 
+ 

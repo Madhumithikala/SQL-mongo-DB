@@ -1,0 +1,39 @@
+
+ 
+ create table Orders1 (
+ Order_ID int,
+ Details varchar(32) NOT NULL,
+ Price float NOT NULL,
+ Status varchar(32) DEFAULT 'open',
+ PRIMARY KEY (Order_ID)
+ );
+ 
+ 
+ insert into customer values
+ (101,'madhu','mumbai'),
+ (102,'sai','hyd'),
+ (103,'chandra','bengalure'),
+ (104,'sai','hyd');
+ 
+ 
+ create table customer (
+ c_id int,
+ name varchar(32) NOT NULL,
+ loc varchar (32) NOT NULL,
+ PRIMARY KEY(c_id)
+ );
+ 
+ CREATE TABLE Orders (
+    Oid INT,
+    Oname VARCHAR(32) NOT NULL,
+    price FLOAT NOT NULL,
+    Or_id INT,
+    PRIMARY KEY (Oid),
+    FOREIGN KEY (Or_id) REFERENCES customer(c_id)
+);
+
+insert into Orders values
+(1001,'watch',3500,101),
+(1002,'mobile',26000,102),
+(1003,'clothes',54000,103),
+(1004,'mobile',34000,104);

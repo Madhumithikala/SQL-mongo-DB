@@ -1,0 +1,86 @@
+class 2
+
+
+mongosh
+cls
+show databases
+
+db.dropDatabase("dbtwo")
+use dbthree
+
+show collections
+
+db.createCollection("employees")
+
+
+ db.employees.insertMany([
+    {"eid":101,"ename":"Rahul","esal":45000},
+    {"eid":102,"ename":"sonia","esal":55000},  
+    {"eid":103,"ename":"priyanka","esal":65000},
+    {"eid":104,"ename":"Raghu","esal":75000},
+    {"eid":105,"ename":"sai","esal":85000}])
+	
+	
+	 db.employees.find()
+[
+  {
+    _id: ObjectId('68d533002cead73629cebea9'),
+    eid: 101,
+    ename: 'Rahul',
+    esal: 45000
+  },
+  {
+    _id: ObjectId('68d533002cead73629cebeaa'),
+    eid: 102,
+    ename: 'sonia',
+    esal: 55000
+  },
+  {
+    _id: ObjectId('68d533002cead73629cebeab'),
+    eid: 103,
+    ename: 'priyanka',
+    esal: 65000
+  },
+  {
+    _id: ObjectId('68d533002cead73629cebeac'),
+    eid: 104,
+    ename: 'Raghu',
+    esal: 75000
+  },
+  {
+    _id: ObjectId('68d533002cead73629cebead'),
+    eid: 105,
+    ename: 'sai',
+    esal: 85000
+  }
+]
+
+1.find one value?
+db.employees.find({"eid":105})
+
+2.update one value?
+ db.employees.updateOne({"ename":"Rahul"} ,{$set:{"ename":"Gandhi"}})
+ 
+ 
+ 3. update many values?
+ 
+ 
+  db.employees.updateMany({},{"$set":{"loc":"Mysore"}})
+ 
+ 4.insert one row?
+  db.employees.insertOne({"eid":105,"ename":"bala","esal":95000})
+  
+  5.delete one value?
+  db.employees.deleteOne({"loc":"Mysore"})
+  
+  
+  6.delete all documents?
+  db.employees.deleteMany({"loc":"Mysore"})
+  
+  6.count the values?
+  db.employees.count()
+  
+  7.remove all documents?
+  db.employees.remove();
+  
+  

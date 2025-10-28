@@ -1,0 +1,45 @@
+
+    class-7/8
+
+how TO CREATE new USER IN Mysql
+1.CMD
+2.Workbench
+
+CREATE USER 'new_user'@'localhost' 
+IDENTIFIED BY 'password';
+
+
+CREATE USER 'tiger'@'localhost' 
+IDENTIFIED BY 'root123';
+
+
+
+CREATE USER tiger@localhost 
+IDENTIFIED BY root123;
+
+how TO display list OF users;
+
+SELECT DISTINCT USER FROM mysql.user;
+
+mysql -utiger -proot123
+
+
+how TO GRANT priviliges TO new user?
+
+
+GRANT ALL PRIVILEGES ON . TO 'username'@'hostname';
+FLUSH PRIVILEGES;
+
+GRANT ALL PRIVILEGES ON . TO 'tiger'@'localhost';
+FLUSH PRIVILEGES;
+
+how TO REVOKE privilige IN Mysql?
+
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 
+'tiger'@'localhost';
+
+
+
+
+
+

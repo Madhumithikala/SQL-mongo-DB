@@ -1,0 +1,190 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| dbone              |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.10 sec)
+
+mysql> CREATE DATABASE dbone;
+ERROR 1007 (HY000): Can't create database 'dbone'; database exists
+mysql> USE dbone;
+Database changed
+mysql> CREATE TABLE employees();
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> CREATE TABLE employees(
+    -> eid int,
+    -> ename VARCHAR(32),
+    -> esal  float
+    -> );
+ERROR 1050 (42S01): Table 'employees' already exists
+mysql> SELECT *FROM employees;
++------+-------+---------+
+| eid  | ename | esal    |
++------+-------+---------+
+|  101 | rahul |    4500 |
+|  102 | madhu | 2500.89 |
++------+-------+---------+
+2 rows in set (0.00 sec)
+
+mysql> create table employees(
+    -> eid int,
+    -> ename varchar(32),
+    -> esal (float),
+    -> eloc varchar(30)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(float),
+eloc varchar(30)
+)' at line 4
+mysql> CREATE database dbtwo;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> use dbtwo;
+Database changed
+mysql> CREATE Table employees(
+    -> eid int,
+    -> ename varchar(32),
+    -> esal float,
+    -> loc varchar(25)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc employees;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| eid   | int         | YES  |     | NULL    |       |
+| ename | varchar(32) | YES  |     | NULL    |       |
+| esal  | float       | YES  |     | NULL    |       |
+| loc   | varchar(25) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.04 sec)
+
+mysql> INSERT INTO employees
+    -> VALUES(101,'madhu',2500.89,'hyd'),
+    -> (102,'chandra',26o00.45,'bangalure');
+ERROR 1054 (42S22): Unknown column '26o00.45' in 'field list'
+mysql> INSERT INTO employees
+    -> VALUES(101,'madhu',2500.89,'hyd'),
+    -> (102,'chandra',26000.45,'bangalure');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from employees;
++------+---------+---------+-----------+
+| eid  | ename   | esal    | loc       |
++------+---------+---------+-----------+
+|  101 | madhu   | 2500.89 | hyd       |
+|  102 | chandra | 26000.4 | bangalure |
++------+---------+---------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO employees
+    -> VALUES
+    -> (102,'Sonia',55000.55,'New Delhi'),
+    -> (103,'Priyanka',65000.65,'New Delhi');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employees
+    -> VALUES
+    -> (101,'Rahul',45000.45,'Wayanad');
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql> select *from employees;
++------+----------+---------+-----------+
+| eid  | ename    | esal    | loc       |
++------+----------+---------+-----------+
+|  101 | madhu    | 2500.89 | hyd       |
+|  102 | chandra  | 26000.4 | bangalure |
+|  102 | Sonia    | 55000.6 | New Delhi |
+|  103 | Priyanka | 65000.6 | New Delhi |
+|  101 | Rahul    | 45000.4 | Wayanad   |
++------+----------+---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO employees(eid,ename,loc)
+    -> VALUES
+    -> (104,'Modi','Bangalore');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO employees(eid,ename,loc)
+    -> VALUES
+    -> (104,'Modi','Bangalore');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from employees
+    -> ;
++------+----------+---------+-----------+
+| eid  | ename    | esal    | loc       |
++------+----------+---------+-----------+
+|  101 | madhu    | 2500.89 | hyd       |
+|  102 | chandra  | 26000.4 | bangalure |
+|  102 | Sonia    | 55000.6 | New Delhi |
+|  103 | Priyanka | 65000.6 | New Delhi |
+|  101 | Rahul    | 45000.4 | Wayanad   |
+|  104 | Modi     |    NULL | Bangalore |
+|  104 | Modi     |    NULL | Bangalore |
++------+----------+---------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> UPDATE employees
+    -> SET ename="rahul gandhi ji"
+    -> where eid=101;
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select *from employees;
++------+-----------------+---------+-----------+
+| eid  | ename           | esal    | loc       |
++------+-----------------+---------+-----------+
+|  101 | rahul gandhi ji | 2500.89 | hyd       |
+|  102 | chandra         | 26000.4 | bangalure |
+|  102 | Sonia           | 55000.6 | New Delhi |
+|  103 | Priyanka        | 65000.6 | New Delhi |
+|  101 | rahul gandhi ji | 45000.4 | Wayanad   |
+|  104 | Modi            |    NULL | Bangalore |
+|  104 | Modi            |    NULL | Bangalore |
++------+-----------------+---------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> delete from employees
+    -> where eid=105;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select *from employees;
++------+-----------------+---------+-----------+
+| eid  | ename           | esal    | loc       |
++------+-----------------+---------+-----------+
+|  101 | rahul gandhi ji | 2500.89 | hyd       |
+|  102 | chandra         | 26000.4 | bangalure |
+|  102 | Sonia           | 55000.6 | New Delhi |
+|  103 | Priyanka        | 65000.6 | New Delhi |
+|  101 | rahul gandhi ji | 45000.4 | Wayanad   |
+|  104 | Modi            |    NULL | Bangalore |
+|  104 | Modi            |    NULL | Bangalore |
++------+-----------------+---------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> delete from employees
+    -> where eid=104;
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> select *from employees;
++------+-----------------+---------+-----------+
+| eid  | ename           | esal    | loc       |
++------+-----------------+---------+-----------+
+|  101 | rahul gandhi ji | 2500.89 | hyd       |
+|  102 | chandra         | 26000.4 | bangalure |
+|  102 | Sonia           | 55000.6 | New Delhi |
+|  103 | Priyanka        | 65000.6 | New Delhi |
+|  101 | rahul gandhi ji | 45000.4 | Wayanad   |
++------+-----------------+---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> delete

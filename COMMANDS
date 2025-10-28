@@ -1,0 +1,22 @@
+  DDL:
+   CREATE
+   ALTER
+   TRUNCATE
+   DROP
+ 
+  DQL: 
+   SELECT
+  
+  DML:
+   INSERT 
+   UPDATE
+   DELETE
+   
+   DCL/TCL:
+    COMMIT
+	ROLLBACK
+	GRANT
+	REVOKE
+	SAVEPOINT
+	
+	
